@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DestructWar Image Studio</title>
+<meta name="description" content="Convert, resize, compress and clean images on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand"><i data-icon="image"></i><div>Image Studio <span>DestructWar</span></div></h1>
+  <div class="end"><button class="btn" id="add"><i data-icon="plus"></i>Add images</button><button class="btn primary" id="save-all" hidden disabled><i data-icon="download"></i>Save all</button><input type="file" id="files" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp" hidden></div>
+</header>
+<section class="start" id="start"><div class="drop" id="drop"><i data-icon="images" class="xl"></i><h2>Drop images here</h2><p class="muted">Convert between PNG, JPEG, WebP and AVIF, resize, compress and remove hidden metadata such as location. Nothing is uploaded.</p><button class="btn primary" id="add-2">Choose images</button></div></section>
+<main id="main" hidden>
+  <aside class="queue"><ul id="queue" aria-label="Images"></ul><p class="small muted" id="total" role="status"></p></aside>
+  <section class="stage">
+    <div class="compare" id="compare"><div class="canvas" id="canvas"><img id="before" alt="Original"><img id="after" alt="Result"><div class="handle" id="handle"><i data-icon="chevrons-vertical"></i></div><span class="tag left">Original</span><span class="tag right">Result</span><input type="range" id="split" min="0" max="100" value="50" step="0.1" aria-label="Compare original and result"></div><div class="empty" id="failed" hidden></div></div>
+    <footer class="facts"><div><span class="muted small">Original</span><strong id="was"></strong><span class="muted small" id="was-size"></span></div><i data-icon="arrow-right"></i><div><span class="muted small">Result</span><strong id="now"></strong><span class="muted small" id="now-size"></span></div><div class="saving" id="saving"></div><button class="btn" id="save-one"><i data-icon="download"></i>Save</button></footer>
+  </section>
+  <aside class="settings">
+    <nav class="tabs seg" id="tabs" role="tablist"><button role="tab" data-value="convert">Convert</button><button role="tab" data-value="meta">Metadata <span id="meta-count" class="num"></span></button></nav>
+    <div id="tab-convert" class="stack">
+      <div class="field"><span>Format</span><div class="seg" id="format" role="group" aria-label="Format"><button data-value="keep">Same</button><button data-value="jpeg">JPEG</button><button data-value="png">PNG</button><button data-value="webp">WebP</button><button data-value="avif">AVIF</button></div></div>
+      <label class="field" id="quality-field"><span class="split">Quality <output id="quality-out">80</output></span><input type="range" id="quality" min="10" max="100" value="80"></label>
+      <label class="field" id="colors-field" hidden><span>Colors</span><select class="input" id="colors"><option value="0">All colors, lossless</option><option value="256">256, smaller file</option><option value="128">128</option><option value="64">64</option><option value="32">32</option></select></label>
+      <label class="field" id="background-field" hidden><span>Fill for transparent areas</span><input type="color" id="background" value="#ffffff"></label>
+      <label class="field"><span>Resize</span><select class="input" id="resize"><option value="none">Keep dimensions</option><option value="fit">Fit inside a box</option><option value="percent">By percentage</option><option value="exact">Exact size</option></select></label>
+      <div class="pair" id="box" hidden><label class="field"><span>Width</span><input class="input" type="number" id="width" min="1" max="16384" value="1920"></label><label class="field"><span>Height</span><input class="input" type="number" id="height" min="1" max="16384" value="1920"></label></div>
+      <label class="field" id="percent-field" hidden><span class="split">Scale <output id="percent-out">50%</output></span><input type="range" id="percent" min="5" max="200" value="50"></label>
+      <p class="small muted">Converted files never contain the original metadata. Settings apply to every image in the list.</p>
+    </div>
+    <div id="tab-meta" class="stack" hidden></div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "destructwar-image-studio",
+  "version": "1.0.0",
+  "description": "Batch convert, resize, compress and strip metadata from PNG, JPEG, WebP and AVIF images without uploading them.",
+  "license": "MIT",
+  "author": "DestructWar",
+  "type": "module",
+  "private": true,
+  "homepage": "https://destructwar.github.io/destructwar-image-studio/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DestructWar/destructwar-image-studio.git"
+  },
+  "bugs": "https://github.com/DestructWar/destructwar-image-studio/issues",
+  "keywords": [
+    "image-converter",
+    "image-compression",
+    "image-resizer",
+    "exif",
+    "metadata-removal",
+    "avif",
+    "webp",
+    "png",
+    "privacy",
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test \"test/*.test.js\"",
+    "typecheck": "tsc -p .",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}
